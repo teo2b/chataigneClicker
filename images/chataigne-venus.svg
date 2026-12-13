@@ -1,0 +1,7 @@
+<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+  <!-- Chataigne doree de Venus -->
+  <path fill="#d48c1c" d="M16,26 C10,39 17,52 36,60 C55,52 62,39 56,26 C49,16 23,16 16,26 Z"/>
+  <path fill="#ffe066" d="M17,26 C30,35 46,31 55,26 C48,16 24,16 17,26 Z"/>
+  <path fill="none" stroke="#000" stroke-width="2" d="M16,26 C10,39 17,52 36,60 C55,52 62,39 56,26 C49,16 23,16 16,26 Z"/>
+  <path fill="none" stroke="#fff3b0" stroke-width="2.5" stroke-linecap="round" d="M24 40 Q36 48 48 40"/>
+</svg>

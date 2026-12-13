@@ -1,0 +1,9 @@
+<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+  <!-- Anneau de Jupiter -->
+  <ellipse cx="36" cy="42" rx="33" ry="9" fill="none" stroke="#e6c39c" stroke-width="4" transform="rotate(-14 36 42)"/>
+  <!-- Chataigne geante gazeuse -->
+  <path fill="#9c5533" d="M17,25 C11,38 18,51 36,59 C54,51 61,38 55,25 C48,15 24,15 17,25 Z"/>
+  <path fill="#e3a978" d="M18,25 C30,34 46,30 54,25 C47,15 25,15 18,25 Z"/>
+  <ellipse cx="42" cy="44" rx="7" ry="4" fill="#c94426"/>
+  <path fill="none" stroke="#000" stroke-width="2" d="M17,25 C11,38 18,51 36,59 C54,51 61,38 55,25 C48,15 24,15 17,25 Z"/>
+</svg>

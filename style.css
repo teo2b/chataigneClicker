@@ -1,0 +1,796 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background-color: #2f4628;
+    background-image: url("https://www.transparenttextures.com/patterns/wood-pattern.png");
+    color: #f5ebd8;
+    min-height: 100vh;
+}
+
+body.page-jeu {
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* page de connexion */
+.login-box {
+    max-width: 380px;
+    margin: 80px auto;
+    background-color: #f5ead6;
+    color: #3b2314;
+    border: 4px solid #4a2a14;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* layout 3 colonnes collees avec poutres en bois */
+.jeu-layout {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+.poutre-h {
+    height: 12px;
+    background-color: #4a2a14;
+    background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
+    border-top: 2px solid #7a4b2a;
+    border-bottom: 2px solid #241207;
+    flex-shrink: 0;
+}
+
+/* PANNEAU GAUCHE */
+.panneau-gauche {
+    width: 30%;
+    min-width: 280px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #2c4724;
+    background-image: url("https://www.transparenttextures.com/patterns/wood-pattern.png");
+    border-right: 12px solid #4a2a14;
+    box-shadow: inset -4px 0 12px rgba(0, 0, 0, 0.45);
+}
+
+.pluie-fond {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.chute-item {
+    position: absolute;
+    top: -40px;
+    width: 28px;
+    height: 28px;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.gauche-contenu {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    text-align: center;
+    padding-top: 22px;
+}
+
+.nom-foret {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 5px 16px;
+    border-radius: 14px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #f7ebd4;
+    margin-bottom: 10px;
+}
+
+.icone-titre {
+    width: 18px;
+    height: 18px;
+}
+
+.bandeau-compteur {
+    background: rgba(0, 0, 0, 0.45);
+    padding: 10px 12px;
+    margin-bottom: 22px;
+}
+
+.compteur-ligne {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.par-sec-ligne {
+    font-size: 14px;
+    color: #e6d8be;
+    margin-top: 2px;
+}
+
+.effet-actif {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffd56b;
+}
+
+.zone-clic {
+    position: relative;
+    display: inline-block;
+    margin: 12px 0;
+    user-select: none;
+}
+
+.halo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 260px;
+    height: 260px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255, 240, 200, 0.55) 0%, rgba(255, 230, 170, 0) 70%);
+    pointer-events: none;
+}
+
+.btn-clicker {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.07s;
+}
+
+.btn-clicker:hover {
+    transform: scale(1.05);
+}
+
+.btn-clicker:active {
+    transform: scale(0.92);
+}
+
+.btn-clicker img {
+    width: 195px;
+    height: 195px;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+    pointer-events: none;
+}
+
+.gain-flottant {
+    position: absolute;
+    pointer-events: none;
+    font-weight: bold;
+    font-size: 20px;
+    color: #fff;
+    text-shadow: 0 2px 4px #000;
+    transform: translate(-50%, -50%);
+}
+
+.mini-particule {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.combo-zone {
+    width: 78%;
+    margin: 14px auto 0;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+.combo-texte {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.barre-fond {
+    height: 8px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.barre-remplie {
+    height: 100%;
+    width: 0%;
+    background: #d99b38;
+    transition: width 0.1s;
+}
+
+.bonus-trophees-ligne {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #e6d8be;
+}
+
+.bandeau-phrases {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-height: 76px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1f140d;
+    background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
+    border-top: 4px solid #6b4226;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #f5ebd8;
+    text-align: center;
+    z-index: 2;
+}
+
+/* PANNEAU CENTRE */
+.panneau-centre {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    background-color: #263d1f;
+    background-image: url("https://www.transparenttextures.com/patterns/wood-pattern.png");
+    border-right: 12px solid #4a2a14;
+}
+
+.barre-centre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    background-color: #1f140d;
+    background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
+    min-height: 48px;
+}
+
+.barre-planetes {
+    display: flex;
+    width: 100%;
+    background-color: #140d08;
+    border-top: 2px solid #4a2a14;
+    font-family: Georgia, serif;
+    font-size: 13px;
+}
+
+.planete-case {
+    flex: 1;
+    text-align: center;
+    padding: 6px 4px;
+    border-right: 1px solid #4a2a14;
+    color: #706050;
+}
+
+.planete-case:last-child {
+    border-right: none;
+}
+
+.planete-case.debloquee {
+    color: #d6c3a5;
+    cursor: pointer;
+}
+
+.planete-case.debloquee:hover {
+    background-color: #2b1a10;
+    color: #fff;
+}
+
+.planete-case.actuelle {
+    background-color: #3a5e24;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.menu-bas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+    background-color: #1f140d;
+    background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
+}
+
+.btn-bois {
+    background-color: #5c3519;
+    background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
+    color: #f5ebd8;
+    border: 2px solid #8c5a2b;
+    padding: 6px 14px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.btn-bois.actif {
+    background-color: #3a5e24;
+    border-color: #8bc34a;
+    color: #fff;
+}
+
+.btn-bois:hover:not(:disabled) {
+    background-color: #754420;
+    border-color: #c9924d;
+}
+
+.btn-bois:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-rouge {
+    background-color: #6b201b;
+    border-color: #a8423b;
+}
+
+.news-texte {
+    flex: 1;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #f5ebd8;
+    text-shadow: 0 1px 3px #000;
+    padding: 0 8px;
+}
+
+.centre-corps {
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* clairiere canvas au centre */
+.clairiere-bloc {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.clairiere-barre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: rgba(20, 13, 8, 0.75);
+    border-bottom: 2px solid #4a2a14;
+    font-size: 13px;
+}
+
+.canvas-clairiere {
+    width: 100%;
+    flex: 1;
+    display: block;
+    cursor: pointer;
+    min-height: 360px;
+}
+
+.clairiere-pied {
+    padding: 7px 12px;
+    background: rgba(20, 13, 8, 0.75);
+    border-top: 2px solid #4a2a14;
+    font-size: 12px;
+    color: #d9cbb3;
+    text-align: center;
+}
+
+/* panneaux internes (Options, Stats, Top, Heritage) */
+.panneau-interne {
+    background: rgba(18, 12, 8, 0.9);
+    padding: 18px;
+    min-height: 100%;
+    color: #f5ebd8;
+}
+
+.entete-panneau {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #6b3e1e;
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+}
+
+.entete-panneau h2 {
+    font-family: Georgia, serif;
+    font-size: 20px;
+}
+
+.btn-fermer {
+    background: #3e2411;
+    color: #fff;
+    border: 1px solid #8c5a2b;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.info-ligne {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.actions-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stats-lignes p {
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.panneau-interne h3 {
+    font-family: Georgia, serif;
+    margin: 16px 0 10px;
+    font-size: 16px;
+    color: #d9a760;
+}
+
+.succes-grille {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.succes-item {
+    padding: 8px;
+    border: 1px solid #4a3525;
+    background: #1c140e;
+    color: #7a6b5d;
+    font-size: 12px;
+}
+
+.succes-item.debloque {
+    background: #2f4224;
+    border-color: #769c52;
+    color: #eef5e3;
+}
+
+.classement-ligne {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: #241810;
+    border: 1px solid #5c3a21;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+/* pile de notifications en bas du centre (comme Cookie Clicker) */
+.zone-notifs {
+    position: absolute;
+    bottom: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 20;
+}
+
+.notif-carte {
+    background: #14100d;
+    border: 2px solid #9c6b3b;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+.notif-carte img {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.notif-carte small {
+    display: block;
+    color: #c9a775;
+    font-size: 11px;
+}
+
+.notif-carte strong {
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+.notif-close {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* PANNEAU DROITE : BOUTIQUE */
+.panneau-droite {
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: #1c1612;
+}
+
+.titre-boutique {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    padding: 10px;
+    background: #140f0c;
+    text-shadow: 0 2px 4px #000;
+}
+
+.barre-upgrades {
+    padding: 8px;
+    background: #211914;
+}
+
+.grille-bonus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-height: 48px;
+}
+
+.btn-bonus-carre {
+    width: 46px;
+    height: 46px;
+    background: #16100c;
+    border: 2px solid #8c5a2b;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #f5ebd8;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.btn-bonus-carre img {
+    width: 22px;
+    height: 22px;
+}
+
+.btn-bonus-carre:hover:not(:disabled) {
+    border-color: #ffd56b;
+    background: #2b2017;
+}
+
+.btn-bonus-carre:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.info-bonus {
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: #120d0a;
+    border: 1px solid #6b4226;
+    font-size: 12px;
+    color: #f5ebd8;
+}
+
+.barre-filtres {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 8px;
+    background: #120d0a;
+    border-bottom: 2px solid #3e2411;
+}
+
+.filtres-action, .filtres-qte {
+    display: flex;
+    gap: 4px;
+}
+
+.filtre-btn {
+    background: none;
+    border: none;
+    color: #9e8c7a;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 3px 5px;
+}
+
+.filtre-btn.actif {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.liste-batiments {
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* tuiles boutique */
+.btn-achat {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: linear-gradient(180deg, #b8ad9e 0%, #8f8476 100%);
+    border: none;
+    border-bottom: 2px solid #3b332b;
+    border-top: 1px solid #d4cabd;
+    cursor: pointer;
+    text-align: left;
+    color: #fff;
+}
+
+.btn-achat:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+.btn-achat:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.achat-gauche {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.achat-vignette {
+    width: 40px;
+    height: 40px;
+    background: #3e2818;
+    border: 2px solid #5c3a21;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.achat-vignette img {
+    width: 28px;
+    height: 28px;
+}
+
+.achat-vignette.silhouette {
+    background: #1a1714;
+    border-color: #2b2520;
+}
+
+.achat-vignette.silhouette img {
+    filter: brightness(0);
+    opacity: 0.7;
+}
+
+.achat-nom {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 1px 3px #000;
+}
+
+.achat-desc {
+    font-size: 11px;
+    color: #e6dfd5;
+}
+
+.achat-prix-ligne {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 2px;
+}
+
+.mini-chataigne {
+    width: 14px;
+    height: 14px;
+}
+
+.prix-ok {
+    color: #66ff66;
+    font-weight: bold;
+    font-size: 13px;
+    text-shadow: 0 1px 2px #000;
+}
+
+.prix-non {
+    color: #ff6666;
+    font-weight: bold;
+    font-size: 13px;
+    text-shadow: 0 1px 2px #000;
+}
+
+.achat-nb {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: rgba(0, 0, 0, 0.35);
+}
+
+.batiment-cache {
+    background: linear-gradient(180deg, #6e675f 0%, #4d4741 100%);
+}
+
+/* chataigne doree */
+.chataigne-doree {
+    position: fixed;
+    z-index: 30;
+    background: #fff3b0;
+    border: 3px solid #d4a017;
+    border-radius: 50%;
+    width: 64px;
+    height: 64px;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(212, 160, 23, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.chataigne-doree img {
+    width: 42px;
+    height: 42px;
+    filter: sepia(1) saturate(4) brightness(1.1);
+    pointer-events: none;
+}
+
+.cache {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    body.page-jeu {
+        height: auto;
+        overflow: auto;
+    }
+    .jeu-layout {
+        flex-direction: column;
+        height: auto;
+    }
+    .panneau-gauche, .panneau-centre, .panneau-droite {
+        width: 100%;
+        border-right: none;
+        border-bottom: 10px solid #4a2a14;
+    }
+}
