@@ -310,6 +310,7 @@ const phrasesNews = [
     "C'est la saison des châtaignes, sortez les paniers !",
     "Attention aux bogues qui piquent en ramassant sous les arbres.",
     "La farine de châtaigne corse bat tous les records cette année.",
+    "Est-ce que hanafi aime les chataignes ? Il paraît que oui !",
     "Un sanglier du coin a été aperçu avec un panier plein.",
     "Rien de mieux qu'un bon feu de bois et des châtaignes grillées.",
     "Ta récolte commence à faire jalouser tout le village.",
