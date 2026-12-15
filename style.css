@@ -115,13 +115,6 @@ body.page-jeu {
     color: #e6d8be;
 }
 
-.effet-actif {
-    margin-top: 6px;
-    font-size: 13px;
-    font-weight: bold;
-    color: #ffd56b;
-}
-
 .zone-clic {
     position: relative;
     display: inline-block;
@@ -160,34 +153,6 @@ body.page-jeu {
     height: 22px;
     pointer-events: none;
     transform: translate(-50%, -50%);
-}
-
-.combo-zone {
-    width: 78%;
-    margin: 14px auto 0;
-    background: rgba(0, 0, 0, 0.35);
-    padding: 8px 10px;
-    border-radius: 6px;
-}
-
-.combo-texte {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    margin-bottom: 5px;
-}
-
-.barre-fond {
-    height: 8px;
-    background: rgba(0, 0, 0, 0.5);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.barre-remplie {
-    height: 100%;
-    width: 0%;
-    background: #d99b38;
 }
 
 .bonus-trophees-ligne {
@@ -427,7 +392,7 @@ body.page-jeu {
     border-bottom: 2px solid #3e2411;
 }
 
-.filtres-action, .filtres-qte {
+.filtres-qte {
     display: flex;
     gap: 4px;
 }
@@ -506,28 +471,6 @@ body.page-jeu {
     font-size: 30px;
     font-weight: bold;
     color: rgba(0, 0, 0, 0.35);
-}
-
-/* chataigne doree */
-.chataigne-doree {
-    position: fixed;
-    z-index: 30;
-    background: #fff3b0;
-    border: 3px solid #d4a017;
-    border-radius: 50%;
-    width: 64px;
-    height: 64px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.chataigne-doree img {
-    width: 42px;
-    height: 42px;
-    filter: sepia(1) saturate(4);
-    pointer-events: none;
 }
 
 @media (max-width: 900px) {

@@ -12,7 +12,7 @@ function afficherBatiments() {
     }
 
     let imgMonnaie = getPlaneteActuelle().imgChataigne;
-    let etat = planeteActive + ":" + actionBoutique + ":" + modeAchat + "|";
+    let etat = planeteActive + ":" + modeAchat + "|";
     for (let i = 0; i < batPlanete.length; i++) {
         let b = batPlanete[i];
         let nb = game.batiments[b.cle] || 0;
@@ -68,18 +68,9 @@ function afficherBatiments() {
         btn.type = "button";
         btn.className = "btn-achat";
 
-        let textePrix = "";
-        let classePrix = "prix-ok";
-
-        if (actionBoutique === "vendre") {
-            btn.disabled = nb === 0;
-            textePrix = "+" + formater(prix);
-            classePrix = nb > 0 ? "prix-ok" : "prix-non";
-        } else {
-            btn.disabled = game.chataignes < prix;
-            textePrix = formater(prix);
-            classePrix = game.chataignes >= prix ? "prix-ok" : "prix-non";
-        }
+        btn.disabled = game.chataignes < prix;
+        let textePrix = formater(prix);
+        let classePrix = game.chataignes >= prix ? "prix-ok" : "prix-non";
 
         btn.innerHTML =
             '<div class="achat-gauche">' +
@@ -103,36 +94,18 @@ function afficherBatiments() {
     }
 }
 
-// achète ou vend un bâtiment selon le mode actif
+// achète un bâtiment
 function gererBatiment(cle, prix) {
-    if (actionBoutique === "vendre") {
-        let qte = Math.min(modeAchat, game.batiments[cle] || 0);
-        if (qte > 0) {
-            game.batiments[cle] -= qte;
-            game.chataignes += prix;
-            majAffichage();
-            afficherForet();
-        }
-    } else {
-        if (game.chataignes >= prix) {
-            game.chataignes -= prix;
-            game.batiments[cle] = (game.batiments[cle] || 0) + modeAchat;
-            majAffichage();
-            afficherForet();
-            verifierSucces();
-        }
+    if (game.chataignes >= prix) {
+        game.chataignes -= prix;
+        game.batiments[cle] = (game.batiments[cle] || 0) + modeAchat;
+        majAffichage();
+        afficherForet();
+        verifierSucces();
     }
 }
 
-// bascule la boutique entre acheter et vendre
-function changerAction(act) {
-    actionBoutique = act;
-    document.getElementById("btnActionAcheter").classList.toggle("actif", act === "acheter");
-    document.getElementById("btnActionVendre").classList.toggle("actif", act === "vendre");
-    majAffichage();
-}
-
-// change la quantité d'achat/vente (x1, x10, x100)
+// change la quantité d'achat (x1, x10, x100)
 function changerMode(qte) {
     modeAchat = qte;
     document.getElementById("btnMode1").classList.toggle("actif", qte === 1);

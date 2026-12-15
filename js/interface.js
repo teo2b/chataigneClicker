@@ -8,7 +8,6 @@ function majAffichage() {
 
     document.getElementById("statTotal").textContent = formater(game.totalChataignes);
     document.getElementById("statClics").textContent = formater(game.totalClics);
-    document.getElementById("statDorees").textContent = game.dorees;
     document.getElementById("statGraines").textContent = formater(game.grainesOr);
     document.getElementById("bonusGraines").textContent = "+" + formater(game.grainesOr * 10) + "%";
 
@@ -20,18 +19,6 @@ function majAffichage() {
 
     let nbSucc = nbSuccesDebloques();
     document.getElementById("bonusCreme").textContent = "+" + (nbSucc * 2) + "%";
-
-    let bandeau = document.getElementById("bandeauEffet");
-    if (tempsEffet > 0) {
-        bandeau.classList.remove("cache");
-        document.getElementById("texteEffet").textContent = effetActif === "frenesie" ? "Frénésie x7" : "Clic en folie x10";
-        document.getElementById("tempsEffet").textContent = tempsEffet + "s";
-    } else {
-        bandeau.classList.add("cache");
-    }
-
-    document.getElementById("barreCombo").style.width = combo + "%";
-    document.getElementById("texteCombo").textContent = comboActif ? "x2 !" : "x1";
 
     afficherBonus();
     afficherBatiments();

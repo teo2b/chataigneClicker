@@ -156,7 +156,6 @@ const game = {
     chataignes: 0,
     totalChataignes: 0,
     totalClics: 0,
-    dorees: 0,
     grainesOr: 0,
     batiments: {},
     upgrades: []
@@ -167,13 +166,7 @@ for (let i = 0; i < listeBatiments.length; i++) {
 }
 
 let planeteActive = "terre";
-let actionBoutique = "acheter";
 let modeAchat = 1;
-let combo = 0;
-let comboActif = false;
-
-let effetActif = "";
-let tempsEffet = 0;
 
 // 3 paliers d'upgrades par batiment (360) + upgrades de clic
 const listeUpgrades = [];
@@ -207,7 +200,7 @@ listeUpgrades.push(
     { id: "syn_3", planete: "toutes", nom: "Gant en or", img: IMG_FEUILLE, label: "+5%", desc: "Chaque clic gagne +5% de ta prod/sec", prix: 25000000, type: "synergie", pct: 0.05, seuilClics: 1000 }
 );
 
-// 80 succes couvrant clics, recolte, prod/sec, batiments, upgrades, planetes et dorees
+// 74 succes couvrant clics, recolte, prod/sec, batiments, upgrades et planetes
 const listeSucces = [
     // Clics (10)
     { nom: "Premier clic", desc: "Cliquer 1 fois", debloque: false, test: function () { return game.totalClics >= 1; } },
@@ -295,15 +288,7 @@ const listeSucces = [
     { nom: "Géant de Jupiter", desc: "Débloquer Jupiter (500 Graines)", debloque: false, test: function () { return game.grainesOr >= 500; } },
     { nom: "Au cœur de la Nébuleuse", desc: "Débloquer la Nébuleuse (1 500 Graines)", debloque: false, test: function () { return game.grainesOr >= 1500; } },
     { nom: "Seigneur des saisons", desc: "Avoir 5 000 Graines d'Or", debloque: false, test: function () { return game.grainesOr >= 5000; } },
-    { nom: "Éternel automne", desc: "Avoir 10 000 Graines d'Or", debloque: false, test: function () { return game.grainesOr >= 10000; } },
-
-    // Chataignes dorees (6)
-    { nom: "Châtaigne dorée", desc: "Attraper 1 châtaigne dorée", debloque: false, test: function () { return game.dorees >= 1; } },
-    { nom: "Œil de lynx", desc: "Attraper 3 châtaignes dorées", debloque: false, test: function () { return game.dorees >= 3; } },
-    { nom: "Chasseur d'or", desc: "Attraper 7 châtaignes dorées", debloque: false, test: function () { return game.dorees >= 7; } },
-    { nom: "Chercheur d'or", desc: "Attraper 15 châtaignes dorées", debloque: false, test: function () { return game.dorees >= 15; } },
-    { nom: "Bain d'or", desc: "Attraper 30 châtaignes dorées", debloque: false, test: function () { return game.dorees >= 30; } },
-    { nom: "Roi Midas", desc: "Attraper 50 châtaignes dorées", debloque: false, test: function () { return game.dorees >= 50; } }
+    { nom: "Éternel automne", desc: "Avoir 10 000 Graines d'Or", debloque: false, test: function () { return game.grainesOr >= 10000; } }
 ];
 
 const phrasesNews = [
@@ -316,3 +301,4 @@ const phrasesNews = [
     "Ta récolte commence à faire jalouser tout le village.",
     "Il paraît qu'il y a même des châtaignes sur la Lune..."
 ];
+ 

@@ -48,7 +48,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     'bonusSanglier' => false,
                     'bonusEcureuil' => false,
                     'bonusClic' => false,
-                    'dorees' => 0,
                     'grainesOr' => 0
                 ]
             ];

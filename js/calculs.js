@@ -25,13 +25,9 @@ function getTotalBatiments() {
     return total;
 }
 
-// calcule le multiplicateur global (succès, graines d'or, frénésie)
+// calcule le multiplicateur global (succès, graines d'or)
 function getMultiplicateurGlobal() {
-    let mult = 1 + nbSuccesDebloques() * 0.02 + game.grainesOr * 0.10;
-    if (effetActif === "frenesie" && tempsEffet > 0) {
-        mult = mult * 7;
-    }
-    return mult;
+    return 1 + nbSuccesDebloques() * 0.02 + game.grainesOr * 0.10;
 }
 
 // calcule la production de châtaignes par seconde
@@ -69,30 +65,11 @@ function getParClic() {
 
     let resultat = total * getMultiplicateurGlobal() + getParSec() * pctSyn;
 
-    if (comboActif) {
-        resultat = resultat * 2;
-    }
-    if (effetActif === "clic" && tempsEffet > 0) {
-        resultat = resultat * 10;
-    }
-
     return Math.floor(resultat);
 }
 
-// calcule le prix d'achat ou de revente d'un bâtiment
+// calcule le prix d'achat d'un bâtiment
 function calculerPrix(base, mult, nbActuel) {
-    if (actionBoutique === "vendre") {
-        let qte = Math.min(modeAchat, nbActuel);
-        if (qte === 0) {
-            return 0;
-        }
-        let remboursement = 0;
-        for (let i = 0; i < qte; i++) {
-            remboursement += Math.floor(base * Math.pow(mult, nbActuel - 1 - i) * 0.5);
-        }
-        return remboursement;
-    }
-
     let total = 0;
     for (let i = 0; i < modeAchat; i++) {
         total += Math.floor(base * Math.pow(mult, nbActuel + i));

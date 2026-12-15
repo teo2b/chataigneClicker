@@ -13,7 +13,6 @@ function chargerPartie() {
             game.chataignes = Number(p.chataignes) || 0;
             game.totalChataignes = Number(p.totalChataignes) || 0;
             game.totalClics = Number(p.totalClics) || 0;
-            game.dorees = Number(p.dorees) || 0;
             game.grainesOr = Number(p.grainesOr) || 0;
 
             for (let i = 0; i < listeBatiments.length; i++) {

@@ -1,13 +1,7 @@
 "use strict";
 
-// gère le clic principal sur la châtaigne et le combo
+// gère le clic principal sur la châtaigne
 function cliquer(event) {
-    combo = combo + 8;
-    if (combo >= 100) {
-        combo = 100;
-        comboActif = true;
-    }
-
     let gain = getParClic();
     game.chataignes += gain;
     game.totalChataignes += gain;
@@ -35,7 +29,6 @@ function reinitialiser() {
     game.chataignes = 0;
     game.totalChataignes = 0;
     game.totalClics = 0;
-    game.dorees = 0;
     game.grainesOr = 0;
     game.upgrades = [];
 
@@ -54,7 +47,6 @@ function reinitialiser() {
 
 // evenements des boutons
 document.getElementById("btnClicker").addEventListener("click", cliquer);
-document.getElementById("chataigneDoree").addEventListener("click", cliquerDoree);
 
 document.getElementById("btnOuvrirForet").addEventListener("click", fermerPanneaux);
 document.getElementById("btnOuvrirOptions").addEventListener("click", function () { ouvrirPanneau("Options"); });
@@ -62,8 +54,6 @@ document.getElementById("btnOuvrirStats").addEventListener("click", function () 
 document.getElementById("btnOuvrirTop").addEventListener("click", function () { ouvrirPanneau("Top"); chargerClassement(); });
 document.getElementById("btnOuvrirHeritage").addEventListener("click", function () { ouvrirPanneau("Heritage"); });
 
-document.getElementById("btnActionAcheter").addEventListener("click", function () { changerAction("acheter"); });
-document.getElementById("btnActionVendre").addEventListener("click", function () { changerAction("vendre"); });
 document.getElementById("btnMode1").addEventListener("click", function () { changerMode(1); });
 document.getElementById("btnMode10").addEventListener("click", function () { changerMode(10); });
 document.getElementById("btnMode100").addEventListener("click", function () { changerMode(100); });
@@ -86,29 +76,7 @@ setInterval(function () {
     }
 }, 100);
 
-setInterval(function () {
-    if (tempsEffet > 0) {
-        tempsEffet = tempsEffet - 1;
-        if (tempsEffet === 0) {
-            effetActif = "";
-        }
-        majAffichage();
-    }
-}, 1000);
-
-setInterval(function () {
-    if (combo > 0) {
-        combo = combo - 4;
-        if (combo <= 0) {
-            combo = 0;
-            comboActif = false;
-        }
-        majAffichage();
-    }
-}, 200);
-
 setInterval(changerNews, 8000);
-setInterval(faireApparaitreDoree, 35000);
 setInterval(faireTomberPluie, 1400);
 setInterval(sauvegarder, 15000);
 

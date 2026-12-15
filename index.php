@@ -37,9 +37,6 @@ $pseudo = $_SESSION['user'];
                     <div class="par-sec-ligne">
                         par seconde : <span id="parSec">0</span>
                     </div>
-                    <div id="bandeauEffet" class="effet-actif cache">
-                        <span id="texteEffet">Frénésie x7</span> (<span id="tempsEffet">0s</span>)
-                    </div>
                 </div>
 
                 <div id="zoneClic" class="zone-clic">
@@ -48,14 +45,8 @@ $pseudo = $_SESSION['user'];
                     </button>
                 </div>
 
-                <div class="combo-zone">
-                    <div class="combo-texte">
-                        <span>Par clic : <strong id="parClic">1</strong></span>
-                        <span>Combo : <strong id="texteCombo">x1</strong></span>
-                    </div>
-                    <div class="barre-fond">
-                        <div id="barreCombo" class="barre-remplie"></div>
-                    </div>
+                <div class="bonus-trophees-ligne">
+                    Par clic : <strong id="parClic">1</strong>
                 </div>
 
                 <div class="bonus-trophees-ligne">
@@ -98,13 +89,12 @@ $pseudo = $_SESSION['user'];
                 <!-- Panneau Carnet (Stats + Trophees) -->
                 <div id="panneauStats" class="panneau-interne cache">
                     <div class="entete-panneau">
-                        <h2>Carnet & Trophées (<span id="compteurSucces">0/80</span>)</h2>
+                        <h2>Carnet & Trophées (<span id="compteurSucces">0/74</span>)</h2>
                         <button type="button" class="btn-fermer" onclick="fermerPanneaux()">x</button>
                     </div>
                     <div class="stats-lignes">
                         <p>Châtaignes récoltées au total : <strong id="statTotal">0</strong></p>
                         <p>Clics effectués : <strong id="statClics">0</strong></p>
-                        <p>Châtaignes dorées attrapées : <strong id="statDorees">0</strong></p>
                         <p>Graines d'Or : <strong id="statGraines">0</strong> (<span id="bonusGraines">+0%</span>)</p>
                     </div>
                     <h3>Trophées</h3>
@@ -161,10 +151,6 @@ $pseudo = $_SESSION['user'];
             <div class="poutre-h"></div>
 
             <div class="barre-filtres">
-                <div class="filtres-action">
-                    <button type="button" id="btnActionAcheter" class="filtre-btn actif">ACHETER</button>
-                    <button type="button" id="btnActionVendre" class="filtre-btn">VENDRE</button>
-                </div>
                 <div class="filtres-qte">
                     <button type="button" id="btnMode1" class="filtre-btn actif">1</button>
                     <button type="button" id="btnMode10" class="filtre-btn">10</button>
@@ -178,10 +164,6 @@ $pseudo = $_SESSION['user'];
 
     </div>
 
-    <button type="button" id="chataigneDoree" class="chataigne-doree cache" title="Clique vite !">
-        <img src="images/chestnut-svgrepo-com.svg" alt="Châtaigne dorée">
-    </button>
-
     <script src="js/data.js"></script>
     <script src="js/calculs.js"></script>
     <script src="js/planetes.js"></script>
@@ -189,7 +171,6 @@ $pseudo = $_SESSION['user'];
     <script src="js/succes.js"></script>
     <script src="js/upgrades.js"></script>
     <script src="js/boutique.js"></script>
-    <script src="js/doree.js"></script>
     <script src="js/animations.js"></script>
     <script src="js/news.js"></script>
     <script src="js/clairiere.js"></script>
