@@ -20,7 +20,6 @@ $pseudo = $_SESSION['user'];
 
     <div class="jeu-layout">
 
-        <!-- PANNEAU GAUCHE -->
         <aside class="panneau-gauche">
             <div id="pluieChataignes" class="pluie-fond"></div>
 
@@ -59,19 +58,16 @@ $pseudo = $_SESSION['user'];
             </div>
         </aside>
 
-        <!-- PANNEAU CENTRE -->
         <main class="panneau-centre">
             <div id="barrePlanetes" class="barre-planetes"></div>
 
             <div class="poutre-h"></div>
 
             <div class="centre-corps">
-                <!-- Vue par defaut : la clairiere interactive -->
                 <div id="panneauForet" class="clairiere-bloc">
                     <canvas id="canvasClairiere" class="canvas-clairiere"></canvas>
                 </div>
 
-                <!-- Panneau Compte -->
                 <div id="panneauOptions" class="panneau-interne cache">
                     <div class="entete-panneau">
                         <h2>Compte</h2>
@@ -86,10 +82,9 @@ $pseudo = $_SESSION['user'];
                     </div>
                 </div>
 
-                <!-- Panneau Carnet (Stats + Trophees) -->
                 <div id="panneauStats" class="panneau-interne cache">
                     <div class="entete-panneau">
-                        <h2>Carnet & Trophées (<span id="compteurSucces">0/74</span>)</h2>
+                        <h2>Carnet & Trophées (<span id="compteurSucces">0/66</span>)</h2>
                         <button type="button" class="btn-fermer" onclick="fermerPanneaux()">x</button>
                     </div>
                     <div class="stats-lignes">
@@ -101,7 +96,6 @@ $pseudo = $_SESSION['user'];
                     <div id="listeSucces" class="succes-grille"></div>
                 </div>
 
-                <!-- Panneau Classement -->
                 <div id="panneauTop" class="panneau-interne cache">
                     <div class="entete-panneau">
                         <h2>Top 5 Récolteurs</h2>
@@ -111,7 +105,6 @@ $pseudo = $_SESSION['user'];
                     <div id="listeClassement">Chargement...</div>
                 </div>
 
-                <!-- Panneau Saisons -->
                 <div id="panneauHeritage" class="panneau-interne cache">
                     <div class="entete-panneau">
                         <h2>Nouvelle saison</h2>
@@ -128,7 +121,6 @@ $pseudo = $_SESSION['user'];
 
             <div class="poutre-h"></div>
 
-            <!-- Menu horizontal en bois en bas -->
             <nav class="menu-bas">
                 <button type="button" id="btnOuvrirForet" class="btn-bois actif">Forêt</button>
                 <button type="button" id="btnOuvrirStats" class="btn-bois">Carnet</button>
@@ -138,16 +130,8 @@ $pseudo = $_SESSION['user'];
             </nav>
         </main>
 
-        <!-- PANNEAU DROITE : BOUTIQUE -->
         <aside class="panneau-droite">
             <div id="titreBoutique" class="titre-boutique">Boutique - Terre</div>
-            <div class="poutre-h"></div>
-
-            <div class="barre-upgrades">
-                <div id="zoneBonus" class="grille-bonus"></div>
-                <div id="infoBonus" class="info-bonus cache"></div>
-            </div>
-
             <div class="poutre-h"></div>
 
             <div class="barre-filtres">
@@ -156,7 +140,6 @@ $pseudo = $_SESSION['user'];
                     <button type="button" id="btnMode10" class="filtre-btn">10</button>
                     <button type="button" id="btnMode100" class="filtre-btn">100</button>
                 </div>
-                <button type="button" id="btnToutAcheterBonus" class="filtre-btn" title="Acheter toutes les améliorations">Tout</button>
             </div>
 
             <div id="listeBatiments" class="liste-batiments"></div>
@@ -169,7 +152,6 @@ $pseudo = $_SESSION['user'];
     <script src="js/planetes.js"></script>
     <script src="js/prestige.js"></script>
     <script src="js/succes.js"></script>
-    <script src="js/upgrades.js"></script>
     <script src="js/boutique.js"></script>
     <script src="js/animations.js"></script>
     <script src="js/news.js"></script>

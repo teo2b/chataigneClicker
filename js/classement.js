@@ -1,6 +1,5 @@
 "use strict";
 
-// récupère et affiche le top 5 des joueurs
 function chargerClassement() {
     fetch("classement.php")
         .then(function (res) {

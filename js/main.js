@@ -1,6 +1,5 @@
 "use strict";
 
-// gère le clic principal sur la châtaigne
 function cliquer(event) {
     let gain = getParClic();
     game.chataignes += gain;
@@ -12,7 +11,6 @@ function cliquer(event) {
     verifierSucces();
 }
 
-// ajoute un gros bonus de châtaignes pour tester
 function triche() {
     let bonus = Math.max(1000, Math.floor(game.chataignes * 0.5) + 100000000000000);
     game.chataignes += bonus;
@@ -21,7 +19,6 @@ function triche() {
     verifierSucces();
 }
 
-// remet toute la partie et les succès à zéro
 function reinitialiser() {
     if (!confirm("Voulez-vous vraiment tout effacer (y compris l'héritage) ?")) {
         return;
@@ -30,7 +27,6 @@ function reinitialiser() {
     game.totalChataignes = 0;
     game.totalClics = 0;
     game.grainesOr = 0;
-    game.upgrades = [];
 
     for (let i = 0; i < listeBatiments.length; i++) {
         game.batiments[listeBatiments[i].cle] = 0;
@@ -45,7 +41,6 @@ function reinitialiser() {
     sauvegarder();
 }
 
-// evenements des boutons
 document.getElementById("btnClicker").addEventListener("click", cliquer);
 
 document.getElementById("btnOuvrirForet").addEventListener("click", fermerPanneaux);
@@ -57,7 +52,6 @@ document.getElementById("btnOuvrirHeritage").addEventListener("click", function 
 document.getElementById("btnMode1").addEventListener("click", function () { changerMode(1); });
 document.getElementById("btnMode10").addEventListener("click", function () { changerMode(10); });
 document.getElementById("btnMode100").addEventListener("click", function () { changerMode(100); });
-document.getElementById("btnToutAcheterBonus").addEventListener("click", toutAcheterBonus);
 
 document.getElementById("btnPrestige").addEventListener("click", fairePrestige);
 document.getElementById("btnTriche").addEventListener("click", triche);
@@ -65,7 +59,6 @@ document.getElementById("btnReset").addEventListener("click", reinitialiser);
 document.getElementById("btnSauvegarder").addEventListener("click", sauvegarder);
 document.getElementById("btnMajClassement").addEventListener("click", chargerClassement);
 
-// boucles du jeu
 setInterval(function () {
     let parTick = getParSec() / 10;
     if (parTick > 0) {

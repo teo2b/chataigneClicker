@@ -1,6 +1,5 @@
 "use strict";
 
-// met à jour tous les compteurs, stats et boutons à l'écran
 function majAffichage() {
     document.getElementById("compteurChataignes").textContent = formater(game.chataignes);
     document.getElementById("parClic").textContent = formater(getParClic());
@@ -20,13 +19,11 @@ function majAffichage() {
     let nbSucc = nbSuccesDebloques();
     document.getElementById("bonusCreme").textContent = "+" + (nbSucc * 2) + "%";
 
-    afficherBonus();
     afficherBatiments();
 
     document.title = formater(game.chataignes) + " châtaignes - Châtaignes Clicker";
 }
 
-// met en surbrillance le bouton du menu actif
 function majBoutonMenuActif(nom) {
     let ids = ["Foret", "Options", "Stats", "Top", "Heritage"];
     for (let i = 0; i < ids.length; i++) {
@@ -37,7 +34,6 @@ function majBoutonMenuActif(nom) {
     }
 }
 
-// ouvre un panneau du menu ou revient à la forêt
 function ouvrirPanneau(nom) {
     let panneauCible = document.getElementById("panneau" + nom);
     let dejaOuvert = !panneauCible.classList.contains("cache");
@@ -51,7 +47,6 @@ function ouvrirPanneau(nom) {
     }
 }
 
-// ferme tous les panneaux et réaffiche la forêt
 function fermerPanneaux() {
     document.getElementById("panneauOptions").classList.add("cache");
     document.getElementById("panneauStats").classList.add("cache");

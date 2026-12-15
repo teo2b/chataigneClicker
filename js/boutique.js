@@ -2,7 +2,6 @@
 
 let dernierEtatBatiments = "";
 
-// affiche la liste des bâtiments de la planète active
 function afficherBatiments() {
     let batPlanete = [];
     for (let i = 0; i < listeBatiments.length; i++) {
@@ -18,7 +17,7 @@ function afficherBatiments() {
         let nb = game.batiments[b.cle] || 0;
         let debloque = (i < 2) || (nb > 0) || (game.totalChataignes >= b.base * 0.5);
         let prix = calculerPrix(b.base, b.mult, nb);
-        etat += debloque + ":" + nb + ":" + (game.chataignes >= prix) + ":" + getMultBatiment(b.cle) + "|";
+        etat += debloque + ":" + nb + ":" + (game.chataignes >= prix) + "|";
     }
     if (etat === dernierEtatBatiments) {
         return;
@@ -61,7 +60,7 @@ function afficherBatiments() {
         }
 
         let prix = calculerPrix(b.base, b.mult, nb);
-        let gainUnite = b.gain * getMultBatiment(b.cle);
+        let gainUnite = b.gain;
         let uniteTxt = b.type === "clic" ? "/ clic" : "/ sec";
 
         let btn = document.createElement("button");
@@ -94,7 +93,6 @@ function afficherBatiments() {
     }
 }
 
-// achète un bâtiment
 function gererBatiment(cle, prix) {
     if (game.chataignes >= prix) {
         game.chataignes -= prix;
@@ -105,7 +103,6 @@ function gererBatiment(cle, prix) {
     }
 }
 
-// change la quantité d'achat (x1, x10, x100)
 function changerMode(qte) {
     modeAchat = qte;
     document.getElementById("btnMode1").classList.toggle("actif", qte === 1);

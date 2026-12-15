@@ -1,6 +1,5 @@
 "use strict";
 
-// affiche une nouvelle phrase aléatoire dans le bandeau
 function changerNews() {
     let choix = [];
     for (let i = 0; i < phrasesNews.length; i++) {

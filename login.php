@@ -43,11 +43,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     'moulins' => 0,
                     'tracteurs' => 0,
                     'usines' => 0,
-                    'bonusGant' => false,
-                    'bonusPanier' => false,
-                    'bonusSanglier' => false,
-                    'bonusEcureuil' => false,
-                    'bonusClic' => false,
                     'grainesOr' => 0
                 ]
             ];

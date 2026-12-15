@@ -1,6 +1,5 @@
 "use strict";
 
-// charge la sauvegarde du joueur depuis le serveur
 function chargerPartie() {
     fetch("save.php")
         .then(function (res) {
@@ -26,17 +25,6 @@ function chargerPartie() {
                 }
             }
 
-            if (Array.isArray(p.upgrades)) {
-                game.upgrades = p.upgrades;
-            } else {
-                game.upgrades = [];
-                if (p.bonusGant) game.upgrades.push("gants_0");
-                if (p.bonusPanier) game.upgrades.push("paniers_0");
-                if (p.bonusSanglier) game.upgrades.push("sangliers_0");
-                if (p.bonusEcureuil) game.upgrades.push("ecureuils_0");
-                if (p.bonusClic) game.upgrades.push("clic_x2");
-            }
-
             verifierSucces();
             afficherSucces();
             afficherForet();
@@ -44,7 +32,6 @@ function chargerPartie() {
         });
 }
 
-// envoie la partie actuelle au serveur pour la sauvegarder
 function sauvegarder() {
     let statut = document.getElementById("etatSauvegarde");
     statut.textContent = "Sauvegarde...";

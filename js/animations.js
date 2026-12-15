@@ -1,6 +1,5 @@
 "use strict";
 
-// affiche le texte "+gain" et des particules au clic
 function animerGain(event, montant) {
     let zone = document.getElementById("zoneClic");
     let rect = zone.getBoundingClientRect();
@@ -60,7 +59,6 @@ function animerGain(event, montant) {
     }
 }
 
-// pluie de chataignes et de feuilles sur le panneau gauche
 function faireTomberPluie() {
     let conteneur = document.getElementById("pluieChataignes");
     let img = document.createElement("img");

@@ -1,6 +1,5 @@
 "use strict";
 
-// compte le nombre de succès débloqués
 function nbSuccesDebloques() {
     let n = 0;
     for (let i = 0; i < listeSucces.length; i++) {
@@ -11,7 +10,6 @@ function nbSuccesDebloques() {
     return n;
 }
 
-// affiche la liste des succès et le compteur
 function afficherSucces() {
     let bloc = document.getElementById("listeSucces");
     bloc.innerHTML = "";
@@ -35,7 +33,6 @@ function afficherSucces() {
     document.getElementById("compteurSucces").textContent = nbSuccesDebloques() + "/" + listeSucces.length;
 }
 
-// vérifie et débloque les nouveaux succès
 function verifierSucces() {
     let changement = false;
     for (let i = 0; i < listeSucces.length; i++) {

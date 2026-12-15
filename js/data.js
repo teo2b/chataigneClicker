@@ -12,9 +12,7 @@ const listePlanetes = [
     { id: "nebuleuse", nom: "Nébuleuse", nomChataigne: "châtaignes cosmiques", imgChataigne: "images/chataigne-nebuleuse.svg", graines: 1500, ciel1: "#1a0b2e", ciel2: "#54236b", colline: "#3e1a54", sol: "#2d1240", chemin: "#1e0b2b", espace: true }
 ];
 
-// 20 articles uniques par planete (120 au total, chacun son SVG dans images/items/)
 const listeBatiments = [
-    // TERRE (20)
     { planete: "terre", cle: "gants", nom: "Gant", type: "clic", gain: 1, base: 50, mult: 1.15 },
     { planete: "terre", cle: "paniers", nom: "Panier", type: "clic", gain: 4, base: 150, mult: 1.15 },
     { planete: "terre", cle: "sangliers", nom: "Sanglier", type: "sec", gain: 1, base: 400, mult: 1.15 },
@@ -36,7 +34,6 @@ const listeBatiments = [
     { planete: "terre", cle: "chateaux", nom: "Château forestier", type: "sec", gain: 920000, base: 650000000, mult: 1.15 },
     { planete: "terre", cle: "temples", nom: "Temple forestier", type: "sec", gain: 2400000, base: 1800000000, mult: 1.15 },
 
-    // LUNE (20)
     { planete: "lune", cle: "gantSpatial", nom: "Combinaison spatiale", type: "clic", gain: 500, base: 10000, mult: 1.15 },
     { planete: "lune", cle: "botteLunaire", nom: "Botte lunaire", type: "clic", gain: 1500, base: 30000, mult: 1.15 },
     { planete: "lune", cle: "lampeLunaire", nom: "Lampe torche", type: "sec", gain: 800, base: 65000, mult: 1.15 },
@@ -58,7 +55,6 @@ const listeBatiments = [
     { planete: "lune", cle: "navetteLune", nom: "Navette spatiale", type: "sec", gain: 2900000000, base: 400000000000, mult: 1.15 },
     { planete: "lune", cle: "stationOrbitale", nom: "Station orbitale", type: "sec", gain: 7800000000, base: 1100000000000, mult: 1.15 },
 
-    // MARS (20)
     { planete: "mars", cle: "pelleMartienne", nom: "Pioche martienne", type: "clic", gain: 15000, base: 250000, mult: 1.15 },
     { planete: "mars", cle: "casqueMars", nom: "Casque martien", type: "clic", gain: 45000, base: 750000, mult: 1.15 },
     { planete: "mars", cle: "detecteurMars", nom: "Détecteur de sol", type: "sec", gain: 30000, base: 1800000, mult: 1.15 },
@@ -80,7 +76,6 @@ const listeBatiments = [
     { planete: "mars", cle: "alienMars", nom: "Allié martien", type: "sec", gain: 185000000000, base: 21000000000000, mult: 1.15 },
     { planete: "mars", cle: "terraformeur", nom: "Terraformeur", type: "sec", gain: 500000000000, base: 60000000000000, mult: 1.15 },
 
-    // VENUS (20)
     { planete: "venus", cle: "gantThermique", nom: "Bouclier thermique", type: "clic", gain: 500000, base: 5000000, mult: 1.15 },
     { planete: "venus", cle: "lunettesVenus", nom: "Lunettes solaires", type: "clic", gain: 1500000, base: 16000000, mult: 1.15 },
     { planete: "venus", cle: "thermometre", nom: "Thermomètre doré", type: "sec", gain: 1200000, base: 45000000, mult: 1.15 },
@@ -102,7 +97,6 @@ const listeBatiments = [
     { planete: "venus", cle: "phoenixVenus", nom: "Phénix doré", type: "sec", gain: 12000000000000, base: 920000000000000, mult: 1.15 },
     { planete: "venus", cle: "coeurSolaire", nom: "Cœur solaire", type: "sec", gain: 34000000000000, base: 2700000000000000, mult: 1.15 },
 
-    // JUPITER (20)
     { planete: "jupiter", cle: "ancreGravite", nom: "Ancre de gravité", type: "clic", gain: 25000000, base: 250000000, mult: 1.15 },
     { planete: "jupiter", cle: "boussoleGaz", nom: "Baromètre géant", type: "clic", gain: 75000000, base: 800000000, mult: 1.15 },
     { planete: "jupiter", cle: "turbineGaz", nom: "Turbine à cyclone", type: "sec", gain: 50000000, base: 2400000000, mult: 1.15 },
@@ -124,7 +118,6 @@ const listeBatiments = [
     { planete: "jupiter", cle: "leviathan", nom: "Léviathan gazeux", type: "sec", gain: 720000000000000, base: 63000000000000000, mult: 1.15 },
     { planete: "jupiter", cle: "coeurJupiter", nom: "Cœur de Jupiter", type: "sec", gain: 2000000000000000, base: 185000000000000000, mult: 1.15 },
 
-    // NEBULEUSE (20)
     { planete: "nebuleuse", cle: "baguetteCosmique", nom: "Baguette stellaire", type: "clic", gain: 1500000000, base: 15000000000, mult: 1.15 },
     { planete: "nebuleuse", cle: "grimoire", nom: "Grimoire cosmique", type: "clic", gain: 4500000000, base: 50000000000, mult: 1.15 },
     { planete: "nebuleuse", cle: "potionEtoile", nom: "Élixir d'étoiles", type: "sec", gain: 3000000000, base: 150000000000, mult: 1.15 },
@@ -147,7 +140,6 @@ const listeBatiments = [
     { planete: "nebuleuse", cle: "multivers", nom: "Multivers", type: "sec", gain: 320000000000000000, base: 23000000000000000000, mult: 1.15 }
 ];
 
-// chaque article pointe vers son propre SVG unique dans images/items/
 for (let i = 0; i < listeBatiments.length; i++) {
     listeBatiments[i].img = "images/items/" + listeBatiments[i].cle + ".svg";
 }
@@ -157,8 +149,7 @@ const game = {
     totalChataignes: 0,
     totalClics: 0,
     grainesOr: 0,
-    batiments: {},
-    upgrades: []
+    batiments: {}
 };
 
 for (let i = 0; i < listeBatiments.length; i++) {
@@ -168,41 +159,7 @@ for (let i = 0; i < listeBatiments.length; i++) {
 let planeteActive = "terre";
 let modeAchat = 1;
 
-// 3 paliers d'upgrades par batiment (360) + upgrades de clic
-const listeUpgrades = [];
-const nomsPaliers = ["Niv. 2", "Niv. 3", "Niv. 4"];
-const seuilsPaliers = [1, 10, 25];
-const multPrixPaliers = [6, 35, 180];
-
-for (let i = 0; i < listeBatiments.length; i++) {
-    let b = listeBatiments[i];
-    for (let p = 0; p < 3; p++) {
-        listeUpgrades.push({
-            id: b.cle + "_" + p,
-            planete: b.planete,
-            nom: b.nom + " " + nomsPaliers[p],
-            img: b.img,
-            label: "x2",
-            desc: b.nom + " x2",
-            prix: Math.floor(b.base * multPrixPaliers[p]),
-            cible: b.cle,
-            seuil: seuilsPaliers[p]
-        });
-    }
-}
-
-listeUpgrades.push(
-    { id: "clic_x2", planete: "toutes", nom: "Double récolte", img: IMG_CHATAIGNE, label: "x2", desc: "Tous tes clics x2", prix: 500, type: "clicMult", seuilClics: 50 },
-    { id: "clic_x2_b", planete: "toutes", nom: "Mains rapides", img: IMG_CHATAIGNE, label: "x2", desc: "Tous tes clics x2", prix: 15000, type: "clicMult", seuilClics: 250 },
-    { id: "clic_x2_c", planete: "toutes", nom: "Récolte supersonique", img: IMG_CHATAIGNE, label: "x2", desc: "Tous tes clics x2", prix: 500000, type: "clicMult", seuilClics: 1000 },
-    { id: "syn_1", planete: "toutes", nom: "Gant en bois", img: IMG_FEUILLE, label: "+1%", desc: "Chaque clic gagne +1% de ta prod/sec", prix: 2500, type: "synergie", pct: 0.01, seuilClics: 100 },
-    { id: "syn_2", planete: "toutes", nom: "Gant en châtaigne", img: IMG_FEUILLE, label: "+2%", desc: "Chaque clic gagne +2% de ta prod/sec", prix: 250000, type: "synergie", pct: 0.02, seuilClics: 400 },
-    { id: "syn_3", planete: "toutes", nom: "Gant en or", img: IMG_FEUILLE, label: "+5%", desc: "Chaque clic gagne +5% de ta prod/sec", prix: 25000000, type: "synergie", pct: 0.05, seuilClics: 1000 }
-);
-
-// 74 succes couvrant clics, recolte, prod/sec, batiments, upgrades et planetes
 const listeSucces = [
-    // Clics (10)
     { nom: "Premier clic", desc: "Cliquer 1 fois", debloque: false, test: function () { return game.totalClics >= 1; } },
     { nom: "Première récolte", desc: "Cliquer 10 fois", debloque: false, test: function () { return game.totalClics >= 10; } },
     { nom: "Échauffement", desc: "Cliquer 50 fois", debloque: false, test: function () { return game.totalClics >= 50; } },
@@ -214,7 +171,6 @@ const listeSucces = [
     { nom: "Acharné", desc: "Cliquer 5 000 fois", debloque: false, test: function () { return game.totalClics >= 5000; } },
     { nom: "Légende du clic", desc: "Cliquer 10 000 fois", debloque: false, test: function () { return game.totalClics >= 10000; } },
 
-    // Recolte totale (16)
     { nom: "Une poignée", desc: "Récolter 100 châtaignes", debloque: false, test: function () { return game.totalChataignes >= 100; } },
     { nom: "Petit stock", desc: "Récolter 1 000 châtaignes", debloque: false, test: function () { return game.totalChataignes >= 1000; } },
     { nom: "Roi de la forêt", desc: "Récolter 10 000 châtaignes", debloque: false, test: function () { return game.totalChataignes >= 10000; } },
@@ -232,7 +188,6 @@ const listeSucces = [
     { nom: "Trillionnaire", desc: "Récolter 1 T châtaignes", debloque: false, test: function () { return game.totalChataignes >= 1e18; } },
     { nom: "Maître absolu", desc: "Récolter 1 Q châtaignes", debloque: false, test: function () { return game.totalChataignes >= 1e24; } },
 
-    // Production par seconde (10)
     { nom: "Ça tourne", desc: "Atteindre 10 / sec", debloque: false, test: function () { return getParSec() >= 10; } },
     { nom: "Rythme de croisière", desc: "Atteindre 100 / sec", debloque: false, test: function () { return getParSec() >= 100; } },
     { nom: "Mille à la seconde", desc: "Atteindre 1 000 / sec", debloque: false, test: function () { return getParSec() >= 1000; } },
@@ -244,7 +199,6 @@ const listeSucces = [
     { nom: "Torrent galactique", desc: "Atteindre 1 B / sec", debloque: false, test: function () { return getParSec() >= 1e12; } },
     { nom: "Infini et au-delà", desc: "Atteindre 1 T / sec", debloque: false, test: function () { return getParSec() >= 1e18; } },
 
-    // Total de batiments (10)
     { nom: "Premier achat", desc: "Posséder 1 bâtiment", debloque: false, test: function () { return getTotalBatiments() >= 1; } },
     { nom: "Petite équipe", desc: "Posséder 10 bâtiments", debloque: false, test: function () { return getTotalBatiments() >= 10; } },
     { nom: "Village forestier", desc: "Posséder 25 bâtiments", debloque: false, test: function () { return getTotalBatiments() >= 25; } },
@@ -256,17 +210,6 @@ const listeSucces = [
     { nom: "Empire total", desc: "Posséder 600 bâtiments", debloque: false, test: function () { return getTotalBatiments() >= 600; } },
     { nom: "Mille merveilles", desc: "Posséder 1 000 bâtiments", debloque: false, test: function () { return getTotalBatiments() >= 1000; } },
 
-    // Ameliorations achetees (8)
-    { nom: "Première amélioration", desc: "Acheter 1 amélioration", debloque: false, test: function () { return game.upgrades.length >= 1; } },
-    { nom: "Mieux équipé", desc: "Acheter 5 améliorations", debloque: false, test: function () { return game.upgrades.length >= 5; } },
-    { nom: "Perfectionniste", desc: "Acheter 15 améliorations", debloque: false, test: function () { return game.upgrades.length >= 15; } },
-    { nom: "Ingénieur", desc: "Acheter 30 améliorations", debloque: false, test: function () { return game.upgrades.length >= 30; } },
-    { nom: "Savant fou", desc: "Acheter 60 améliorations", debloque: false, test: function () { return game.upgrades.length >= 60; } },
-    { nom: "Cent améliorations", desc: "Acheter 100 améliorations", debloque: false, test: function () { return game.upgrades.length >= 100; } },
-    { nom: "Encyclopédie", desc: "Acheter 150 améliorations", debloque: false, test: function () { return game.upgrades.length >= 150; } },
-    { nom: "Maître artisan", desc: "Acheter 200 améliorations", debloque: false, test: function () { return game.upgrades.length >= 200; } },
-
-    // Batiments emblematiques (12)
     { nom: "Mains protégées", desc: "Acheter 1 gant", debloque: false, test: function () { return game.batiments.gants >= 1; } },
     { nom: "Dix paires de gants", desc: "Posséder 10 gants", debloque: false, test: function () { return game.batiments.gants >= 10; } },
     { nom: "Copain sanglier", desc: "Acheter 1 sanglier", debloque: false, test: function () { return game.batiments.sangliers >= 1; } },
@@ -280,7 +223,6 @@ const listeSucces = [
     { nom: "Pilote lunaire", desc: "Acheter 1 rover lunaire", debloque: false, test: function () { return game.batiments.roverLunaire >= 1; } },
     { nom: "Maître du temps", desc: "Acheter 1 machine temporelle", debloque: false, test: function () { return game.batiments.machines >= 1; } },
 
-    // Planetes & Saisons (8)
     { nom: "Nouvelle saison", desc: "Obtenir 1 Graine d'Or", debloque: false, test: function () { return game.grainesOr >= 1; } },
     { nom: "Premier pas sur la Lune", desc: "Débloquer la Lune (10 Graines)", debloque: false, test: function () { return game.grainesOr >= 10; } },
     { nom: "Conquête de Mars", desc: "Débloquer Mars (50 Graines)", debloque: false, test: function () { return game.grainesOr >= 50; } },

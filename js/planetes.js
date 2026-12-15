@@ -2,7 +2,6 @@
 
 let dernierEtatPlanetes = "";
 
-// renvoie l'index de la dernière planète débloquée
 function getIndexPlaneteMax() {
     let idx = 0;
     for (let i = 0; i < listePlanetes.length; i++) {
@@ -13,7 +12,6 @@ function getIndexPlaneteMax() {
     return idx;
 }
 
-// renvoie les infos de la planète active
 function getPlaneteActuelle() {
     for (let i = 0; i < listePlanetes.length; i++) {
         if (listePlanetes[i].id === planeteActive) {
@@ -23,7 +21,6 @@ function getPlaneteActuelle() {
     return listePlanetes[0];
 }
 
-// affiche la barre des planètes débloquées et la prochaine
 function afficherBarrePlanetes() {
     let idxMax = getIndexPlaneteMax();
     let voitProchaine = game.totalChataignes >= 10000 || game.grainesOr >= 1;
@@ -62,12 +59,10 @@ function afficherBarrePlanetes() {
     }
 }
 
-// change la planète active et met à jour l'interface
 function changerPlanete(id) {
     planeteActive = id;
     dernierEtatPlanetes = "";
     dernierEtatBatiments = "";
-    dernierEtatBonus = "";
 
     let p = getPlaneteActuelle();
     document.getElementById("imgChataignePrincipale").src = p.imgChataigne;

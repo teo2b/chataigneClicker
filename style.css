@@ -21,7 +21,6 @@ body.page-jeu {
     display: none;
 }
 
-/* connexion */
 .login-box {
     max-width: 380px;
     margin: 80px auto;
@@ -30,7 +29,6 @@ body.page-jeu {
     border: 4px solid #4a2a14;
 }
 
-/* structure 3 colonnes */
 .jeu-layout {
     display: flex;
     height: 100vh;
@@ -45,7 +43,6 @@ body.page-jeu {
     flex-shrink: 0;
 }
 
-/* colonne gauche */
 .panneau-gauche {
     width: 30%;
     min-width: 280px;
@@ -180,7 +177,6 @@ body.page-jeu {
     z-index: 2;
 }
 
-/* colonne centre */
 .panneau-centre {
     flex: 1;
     display: flex;
@@ -255,7 +251,6 @@ body.page-jeu {
 .btn-bois:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn-rouge { background-color: #6b201b; border-color: #a8423b; }
 
-/* panneaux internes */
 .panneau-interne {
     background: #16100c;
     padding: 18px;
@@ -328,7 +323,6 @@ body.page-jeu {
     font-size: 14px;
 }
 
-/* boutique */
 .panneau-droite {
     width: 320px;
     flex-shrink: 0;
@@ -343,45 +337,6 @@ body.page-jeu {
     font-weight: bold;
     padding: 10px;
     background: #140f0c;
-}
-
-.barre-upgrades {
-    padding: 8px;
-    background: #211914;
-}
-
-.grille-bonus {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    min-height: 46px;
-}
-
-.btn-bonus-carre {
-    width: 46px;
-    height: 46px;
-    background: #16100c;
-    border: 2px solid #8c5a2b;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #f5ebd8;
-    font-size: 10px;
-    font-weight: bold;
-}
-
-.btn-bonus-carre img { width: 22px; height: 22px; }
-.btn-bonus-carre:hover:not(:disabled) { border-color: #ffd56b; background: #2b2017; }
-.btn-bonus-carre:disabled { opacity: 0.4; cursor: not-allowed; }
-
-.info-bonus {
-    margin-top: 6px;
-    padding: 6px 8px;
-    background: #120d0a;
-    border: 1px solid #6b4226;
-    font-size: 12px;
 }
 
 .barre-filtres {
