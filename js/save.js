@@ -1,5 +1,6 @@
 "use strict";
 
+// charge la sauvegarde du joueur depuis le serveur
 function chargerPartie() {
     fetch("save.php")
         .then(function (res) {
@@ -37,13 +38,14 @@ function chargerPartie() {
                 if (p.bonusClic) game.upgrades.push("clic_x2");
             }
 
-            verifierSucces(false);
+            verifierSucces();
             afficherSucces();
             afficherForet();
             majAffichage();
         });
 }
 
+// envoie la partie actuelle au serveur pour la sauvegarder
 function sauvegarder() {
     let statut = document.getElementById("etatSauvegarde");
     statut.textContent = "Sauvegarde...";
@@ -64,38 +66,6 @@ function sauvegarder() {
                 }, 2000);
             } else {
                 statut.textContent = "Erreur";
-            }
-        });
-}
-
-function chargerClassement() {
-    fetch("classement.php")
-        .then(function (res) {
-            return res.json();
-        })
-        .then(function (top) {
-            let liste = document.getElementById("listeClassement");
-            liste.innerHTML = "";
-
-            if (!top || top.length === 0) {
-                liste.textContent = "Aucun joueur pour le moment.";
-                return;
-            }
-
-            for (let i = 0; i < top.length; i++) {
-                let joueur = top[i];
-                let div = document.createElement("div");
-                div.className = "classement-ligne";
-
-                let gauche = document.createElement("span");
-                gauche.textContent = (i + 1) + ". " + joueur.pseudo;
-
-                let droite = document.createElement("strong");
-                droite.textContent = formater(joueur.total) + " châtaignes";
-
-                div.appendChild(gauche);
-                div.appendChild(droite);
-                liste.appendChild(div);
             }
         });
 }

@@ -1,125 +1,6 @@
 "use strict";
 
-let dernierEtatPlanetes = "";
-
-function changerPlanete(id) {
-    planeteActive = id;
-    dernierEtatPlanetes = "";
-    dernierEtatBatiments = "";
-    dernierEtatBonus = "";
-
-    let p = getPlaneteActuelle();
-    document.getElementById("imgChataignePrincipale").src = p.imgChataigne;
-    document.getElementById("nomMonnaie").textContent = p.nomChataigne;
-    document.getElementById("titreBoutique").textContent = "Boutique - " + p.nom;
-
-    afficherForet();
-    majAffichage();
-}
-
-function majAffichage() {
-    document.getElementById("compteurChataignes").textContent = formater(game.chataignes);
-    document.getElementById("parClic").textContent = formater(getParClic());
-    document.getElementById("parSec").textContent = formater(getParSec());
-
-    document.getElementById("statTotal").textContent = formater(game.totalChataignes);
-    document.getElementById("statClics").textContent = formater(game.totalClics);
-    document.getElementById("statDorees").textContent = game.dorees;
-    document.getElementById("statGraines").textContent = formater(game.grainesOr);
-    document.getElementById("bonusGraines").textContent = "+" + formater(game.grainesOr * 10) + "%";
-
-    let gainGraines = getGainPrestige();
-    document.getElementById("gainGraines").textContent = formater(gainGraines);
-    document.getElementById("btnPrestige").disabled = gainGraines < 1;
-
-    // barre carree des planetes (cliquable pour voyager entre les planetes debloquees)
-    let idxMax = getIndexPlaneteMax();
-    let voitProchaine = game.totalChataignes >= 10000 || game.grainesOr >= 1;
-    let etatPlanetes = planeteActive + ":" + idxMax + ":" + voitProchaine;
-
-    if (etatPlanetes !== dernierEtatPlanetes) {
-        dernierEtatPlanetes = etatPlanetes;
-        let barre = document.getElementById("barrePlanetes");
-        barre.innerHTML = "";
-
-        for (let i = 0; i < listePlanetes.length; i++) {
-            let p = listePlanetes[i];
-            let caseDiv = document.createElement("div");
-
-            if (p.id === planeteActive) {
-                caseDiv.className = "planete-case actuelle";
-                caseDiv.textContent = p.nom;
-            } else if (i <= idxMax) {
-                caseDiv.className = "planete-case debloquee";
-                caseDiv.textContent = p.nom;
-                caseDiv.addEventListener("click", function () {
-                    changerPlanete(p.id);
-                });
-            } else if (i === idxMax + 1 && voitProchaine) {
-                caseDiv.className = "planete-case";
-                caseDiv.textContent = p.nom + " (" + formater(p.graines) + " Graines)";
-            } else {
-                caseDiv.className = "planete-case";
-                caseDiv.textContent = "\u00A0";
-            }
-
-            barre.appendChild(caseDiv);
-        }
-    }
-
-    let nbSucc = nbSuccesDebloques();
-    document.getElementById("bonusCreme").textContent = "+" + (nbSucc * 2) + "%";
-
-    let bandeau = document.getElementById("bandeauEffet");
-    if (tempsEffet > 0) {
-        bandeau.classList.remove("cache");
-        document.getElementById("texteEffet").textContent = effetActif === "frenesie" ? "Frénésie x7" : "Clic en folie x10";
-        document.getElementById("tempsEffet").textContent = tempsEffet + "s";
-    } else {
-        bandeau.classList.add("cache");
-    }
-
-    document.getElementById("barreCombo").style.width = combo + "%";
-    document.getElementById("texteCombo").textContent = comboActif ? "x2 !" : "x1";
-
-    afficherBonus();
-    afficherBatiments();
-
-    document.title = formater(game.chataignes) + " châtaignes - Châtaignes Clicker";
-}
-
-function majBoutonMenuActif(nom) {
-    let ids = ["Foret", "Options", "Stats", "Top", "Heritage"];
-    for (let i = 0; i < ids.length; i++) {
-        let btn = document.getElementById("btnOuvrir" + ids[i]);
-        if (btn) {
-            btn.classList.toggle("actif", ids[i] === nom);
-        }
-    }
-}
-
-function ouvrirPanneau(nom) {
-    let panneauCible = document.getElementById("panneau" + nom);
-    let dejaOuvert = !panneauCible.classList.contains("cache");
-
-    fermerPanneaux();
-
-    if (!dejaOuvert) {
-        document.getElementById("panneauForet").classList.add("cache");
-        panneauCible.classList.remove("cache");
-        majBoutonMenuActif(nom);
-    }
-}
-
-function fermerPanneaux() {
-    document.getElementById("panneauOptions").classList.add("cache");
-    document.getElementById("panneauStats").classList.add("cache");
-    document.getElementById("panneauTop").classList.add("cache");
-    document.getElementById("panneauHeritage").classList.add("cache");
-    document.getElementById("panneauForet").classList.remove("cache");
-    majBoutonMenuActif("Foret");
-}
-
+// gère le clic principal sur la châtaigne et le combo
 function cliquer(event) {
     combo = combo + 8;
     if (combo >= 100) {
@@ -134,43 +15,19 @@ function cliquer(event) {
 
     animerGain(event, gain);
     majAffichage();
-    verifierSucces(true);
+    verifierSucces();
 }
 
-function fairePrestige() {
-    let gain = getGainPrestige();
-    if (gain < 1) {
-        return;
-    }
-    if (!confirm("Lancer une nouvelle saison et gagner " + formater(gain) + " Graine(s) d'Or ? Ta partie repart à zéro mais tu gardes un bonus permanent.")) {
-        return;
-    }
-
-    game.grainesOr += gain;
-    game.chataignes = 0;
-    game.totalChataignes = 0;
-    game.totalClics = 0;
-    game.upgrades = [];
-
-    for (let i = 0; i < listeBatiments.length; i++) {
-        game.batiments[listeBatiments[i].cle] = 0;
-    }
-
-    montrerNotif("Nouvelle saison", "Tu as maintenant " + formater(game.grainesOr) + " Graine(s) d'Or !");
-    verifierSucces(true);
-    majAffichage();
-    afficherForet();
-    sauvegarder();
-}
-
+// ajoute un gros bonus de châtaignes pour tester
 function triche() {
     let bonus = Math.max(1000, Math.floor(game.chataignes * 0.5) + 100000000000000);
     game.chataignes += bonus;
     game.totalChataignes += bonus;
     majAffichage();
-    verifierSucces(true);
+    verifierSucces();
 }
 
+// remet toute la partie et les succès à zéro
 function reinitialiser() {
     if (!confirm("Voulez-vous vraiment tout effacer (y compris l'héritage) ?")) {
         return;
@@ -225,7 +82,7 @@ setInterval(function () {
         game.chataignes += parTick;
         game.totalChataignes += parTick;
         majAffichage();
-        verifierSucces(true);
+        verifierSucces();
     }
 }, 100);
 

@@ -5,6 +5,7 @@ const ctx = canvas.getContext("2d");
 
 // cache simple pour charger les SVG a la demande
 const cacheImgs = {};
+// charge et met en cache une image SVG
 function getImg(src) {
     if (!cacheImgs[src]) {
         let img = new Image();
@@ -48,6 +49,7 @@ const crateres = [
     { rx: 0.33, ry: 0.95, w: 20, h: 6 }
 ];
 
+// met à jour les entités mobiles affichées sur le canvas
 function majEntitesClairiere() {
     mobiles.length = 0;
     let b = game.batiments;
@@ -79,6 +81,12 @@ function majEntitesClairiere() {
     }
 }
 
+// rafraîchit les entités de la clairière
+function afficherForet() {
+    majEntitesClairiere();
+}
+
+// dessine le ciel, le sol et le décor de la planète
 function dessinerDecor() {
     let p = getPlaneteActuelle();
     let solY = canvas.height - 100;
@@ -171,6 +179,7 @@ function dessinerDecor() {
     }
 }
 
+// dessine une ombre ovale au sol
 function dessinerOmbre(x, y, rx) {
     ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
     ctx.beginPath();
@@ -178,6 +187,7 @@ function dessinerOmbre(x, y, rx) {
     ctx.fill();
 }
 
+// dessine les bâtiments fixes de la planète
 function dessinerDecorsFixes() {
     let solY = canvas.height - 100;
     let b = game.batiments;
@@ -235,6 +245,7 @@ function dessinerDecorsFixes() {
     }
 }
 
+// déplace et dessine les entités mobiles (sol et ciel)
 function dessinerMobiles() {
     for (let i = 0; i < mobiles.length; i++) {
         let m = mobiles[i];
@@ -262,6 +273,7 @@ function dessinerMobiles() {
     }
 }
 
+// boucle d'animation principale du canvas
 function boucleClairiere() {
     if (canvas.clientWidth > 0 && (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight)) {
         canvas.width = canvas.clientWidth;

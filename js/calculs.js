@@ -1,9 +1,11 @@
 "use strict";
 
+// vérifie si le joueur possède une amélioration
 function aUpgrade(id) {
     return game.upgrades.indexOf(id) !== -1;
 }
 
+// calcule le multiplicateur d'un bâtiment grâce à ses améliorations
 function getMultBatiment(cle) {
     let m = 1;
     for (let p = 0; p < 3; p++) {
@@ -14,16 +16,7 @@ function getMultBatiment(cle) {
     return m;
 }
 
-function nbSuccesDebloques() {
-    let n = 0;
-    for (let i = 0; i < listeSucces.length; i++) {
-        if (listeSucces[i].debloque) {
-            n = n + 1;
-        }
-    }
-    return n;
-}
-
+// calcule le nombre total de bâtiments possédés
 function getTotalBatiments() {
     let total = 0;
     for (let i = 0; i < listeBatiments.length; i++) {
@@ -32,6 +25,7 @@ function getTotalBatiments() {
     return total;
 }
 
+// calcule le multiplicateur global (succès, graines d'or, frénésie)
 function getMultiplicateurGlobal() {
     let mult = 1 + nbSuccesDebloques() * 0.02 + game.grainesOr * 0.10;
     if (effetActif === "frenesie" && tempsEffet > 0) {
@@ -40,6 +34,7 @@ function getMultiplicateurGlobal() {
     return mult;
 }
 
+// calcule la production de châtaignes par seconde
 function getParSec() {
     let total = 0;
     for (let i = 0; i < listeBatiments.length; i++) {
@@ -52,6 +47,7 @@ function getParSec() {
     return total * getMultiplicateurGlobal();
 }
 
+// calcule le gain de châtaignes par clic
 function getParClic() {
     let total = 1;
     for (let i = 0; i < listeBatiments.length; i++) {
@@ -83,6 +79,7 @@ function getParClic() {
     return Math.floor(resultat);
 }
 
+// calcule le prix d'achat ou de revente d'un bâtiment
 function calculerPrix(base, mult, nbActuel) {
     if (actionBoutique === "vendre") {
         let qte = Math.min(modeAchat, nbActuel);
@@ -103,32 +100,7 @@ function calculerPrix(base, mult, nbActuel) {
     return total;
 }
 
-function getGainPrestige() {
-    if (game.totalChataignes < 100000) {
-        return 0;
-    }
-    return Math.floor(Math.cbrt(game.totalChataignes / 100000));
-}
-
-function getIndexPlaneteMax() {
-    let idx = 0;
-    for (let i = 0; i < listePlanetes.length; i++) {
-        if (game.grainesOr >= listePlanetes[i].graines) {
-            idx = i;
-        }
-    }
-    return idx;
-}
-
-function getPlaneteActuelle() {
-    for (let i = 0; i < listePlanetes.length; i++) {
-        if (listePlanetes[i].id === planeteActive) {
-            return listePlanetes[i];
-        }
-    }
-    return listePlanetes[0];
-}
-
+// formate un grand nombre en texte lisible (M, Md, B...)
 function formater(n) {
     if (n < 1000000) {
         return Math.floor(n).toLocaleString("fr-FR");

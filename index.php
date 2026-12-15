@@ -136,9 +136,6 @@ $pseudo = $_SESSION['user'];
                 </div>
             </div>
 
-            <!-- Pile de notifications de trophees en bas du centre -->
-            <div id="zoneNotifs" class="zone-notifs"></div>
-
             <div class="poutre-h"></div>
 
             <!-- Menu horizontal en bois en bas -->
@@ -187,10 +184,18 @@ $pseudo = $_SESSION['user'];
 
     <script src="js/data.js"></script>
     <script src="js/calculs.js"></script>
+    <script src="js/planetes.js"></script>
+    <script src="js/prestige.js"></script>
+    <script src="js/succes.js"></script>
+    <script src="js/upgrades.js"></script>
     <script src="js/boutique.js"></script>
-    <script src="js/evenements.js"></script>
+    <script src="js/doree.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/news.js"></script>
     <script src="js/clairiere.js"></script>
     <script src="js/save.js"></script>
+    <script src="js/classement.js"></script>
+    <script src="js/interface.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
